@@ -1,0 +1,73 @@
+GET http://localhost:3001
+
+###
+POST http://localhost:3001/api/auth/signup
+content-type: application/json
+
+{
+  "email": "test@example.com",
+  "username": "Test",
+  "password": "test123"
+}
+
+# ###
+{
+  "email": "player@example.com",
+  "username": "Player",
+  "password": "player123"
+}
+
+
+###
+# @name loginRequest
+POST http://localhost:3001/api/auth/login
+content-type: application/json
+
+{
+  "username": "Test",
+  "password": "test123"
+}
+
+###
+GET http://localhost:3001/api/auth/user
+
+###
+POST http://localhost:3001/api/auth/logout
+
+###
+GET http://localhost:3001/api/games
+Cookie: {{loginRequest.request.headers.cookie}}
+
+### 
+# @name createGame
+POST http://localhost:3001/api/games
+Cookie: {{loginRequest.request.headers.cookie}}
+
+###
+DELETE  http://localhost:3001/api/games
+Cookie: {{loginRequest.request.headers.cookie}}
+
+###
+DELETE  http://localhost:3001/api/games/{{createGame.response.body.gameId}}
+Cookie: {{loginRequest.request.headers.cookie}}
+
+###
+GET http://localhost:3001/api/games/{{createGame.response.body.gameId}}/card
+Cookie: {{loginRequest.request.headers.cookie}}
+
+###
+POST http://localhost:3001/api/games/{{createGame.response.body.gameId}}/guess
+Cookie: {{loginRequest.request.headers.cookie}}
+content-type: application/json
+
+{
+  "guessedPosition": 1,
+  "startRound": "2025-06-19T14:26:40.766Z"
+}
+
+###
+GET http://localhost:3001/api/games/{{createGame.response.body.gameId}}/rounds
+Cookie: {{loginRequest.request.headers.cookie}}
+
+###
+GET http://localhost:3001/api/image/image_01.png
